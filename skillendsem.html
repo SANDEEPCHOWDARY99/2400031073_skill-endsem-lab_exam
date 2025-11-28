@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Live Search</title>
+    <style>
+        body { font-family: Arial; padding: 20px; }
+        input { width: 100%; padding: 12px; margin-bottom: 15px; font-size: 16px; }
+        .student { padding: 10px; border-bottom: 1px solid #ddd; }
+    </style>
+</head>
+<body>
+
+<h2>Live Student Search</h2>
+
+<input type="text" id="search" placeholder="Search by name, class, roll, email..." />
+
+<div id="list"></div>
+
+<script>
+    const students = [
+        {name:"Aisha Khan", class:"10A", roll:"01", email:"aisha.khan@example.com"},
+        {name:"Rohan Patel", class:"10B", roll:"02", email:"rohan.patel@example.com"},
+        {name:"Meera Iyer", class:"10A", roll:"03", email:"meera.iyer@example.com"},
+        {name:"Daniel Mathew", class:"10C", roll:"04", email:"daniel.mathew@example.com"},
+        // Add unlimited students here...
+    ];
+
+    const list = document.getElementById("list");
+    const search = document.getElementById("search");
+
+    function render(items) {
+        list.innerHTML = items.map(s => `
+            <div class="student">
+                <strong>${s.name}</strong><br>
+                Class: ${s.class} | Roll: ${s.roll}<br>
+                Email: ${s.email}
+            </div>
+        `).join("");
+    }
+
+    search.addEventListener("input", () => {
+        const q = search.value.toLowerCase();
+        const filtered = students.filter(s =>
+            s.name.toLowerCase().includes(q) ||
+            s.class.toLowerCase().includes(q) ||
+            s.roll.toLowerCase().includes(q) ||
+            s.email.toLowerCase().includes(q)
+        );
+        render(filtered);
+    });
+
+    render(students);
+</script>
+
+</body>
+</html>
